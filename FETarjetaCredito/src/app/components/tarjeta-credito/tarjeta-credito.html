@@ -1,0 +1,110 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <div class="card">
+        <div class="card-body text-center">
+          <h3 class="potta-one-regular">Tarjeta de Crédito</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-4">
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title potta-one-regular text-center">{{accion | uppercase }} TARJETA</h5>
+          <form [formGroup]="form" (ngSubmit)="agregarTarjeta()">
+            <div class="input-group mb-3">
+              <span class="input-group-text">
+                <i class="fas fa-user"
+                [class.accepted]="this.form.get('titular')?.valid"
+                [class.rejected]="this.form.get('titular')?.invalid && this.form.get('titular')?.touched"></i>
+              </span>
+              <input
+                formControlName="titular"
+                type="text"
+                class="form-control"
+                placeholder="Titular de la tarjeta"
+              />
+            </div>
+            <div class="input-group mb-3">
+              <span class="input-group-text">
+                <i class="fas fa-credit-card"
+                [class.accepted]="this.form.get('numeroTarjeta')?.valid"
+                [class.rejected]="this.form.get('numeroTarjeta')?.invalid && this.form.get('numeroTarjeta')?.touched"></i>
+              </span>
+              <input
+                formControlName="numeroTarjeta"
+                type="text"
+                class="form-control"
+                placeholder="Numero de tarjeta"
+                maxlength="16"
+              />
+            </div>
+            <div class="row">
+              <div class="col-lg-7">
+                <div class="input-group mb-3">
+                  <span class="input-group-text">
+                    <i class="fas fa-calendar-alt"></i>
+                  </span>
+                  <input
+                    formControlName="fechaExpiracion"
+                    type="date"
+                    class="form-control"
+                    placeholder="MM/YY"
+                  />
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="input-group mb-3">
+                  <span class="input-group-text">
+                    <i class="fas fa-key"></i>
+                  </span>
+                  <input
+                    formControlName="cvv"
+                    type="password"
+                    class="form-control"
+                    placeholder="CVV"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-success btn-lg">Aceptar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title potta-one-regular">Listar tarjetas</h5>
+          <table class="table">
+            <tbody>
+              @for (tarjeta of listTarjetas(); track tarjeta.id; let i = $index) {
+                <tr>
+                  <td>{{ tarjeta.titular }}</td>
+                  <td>{{ tarjeta.numeroTarjeta }}</td>
+                  <td>{{ tarjeta.fechaExpiracion }}</td>
+                  <td>
+                    <button class="btn btn-primary btn-sm">
+                      <i (click)="editarTarjeta(tarjeta)" class="far fa-edit"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <button class="btn btn-danger btn-sm" title="Eliminar">
+                      <i (click)="eliminarTarjeta(i)" class="far fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <td>No hay tarjetas registradas</td>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
